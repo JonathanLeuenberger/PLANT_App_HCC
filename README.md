@@ -1,6 +1,38 @@
 # PLANT_App_HCC
 
-An Android application designed to help users track plant care schedules, manage custom virtual gardens, unlock achievements, and explore plant species data.
+An Android application designed to help new plant owners get started with plant care, track care schedules, manage custom virtual gardens, unlock achievements, and explore plant species data.
+
+---
+
+## App Demo (75 seconds)
+
+https://github.com/user-attachments/assets/18cf74c3-b1c0-4129-8e91-0e311a3888f7
+
+## App Screenshots
+
+<table>
+  <tr>
+    <th>My Garden</th>
+    <th>Plant Search</th>
+    <th>Care Calendar</th>
+  </tr>
+  <tr>
+    <td><img src="docs/media/my-garden.png" alt="My Garden with pixel plants and a custom space background" width="240"></td>
+    <td><img src="docs/media/plant-search.png" alt="Plant search with photos and common and scientific names" width="240"></td>
+    <td><img src="docs/media/care-calendar.png" alt="Calendar with scheduled care dates marked in green" width="240"></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <th>To-Do List</th>
+    <th>Challenges and Points</th>
+  </tr>
+  <tr>
+    <td><img src="docs/media/to-do-list.png" alt="Upcoming plant care tasks and the Add New Plant Task button" width="240"></td>
+    <td><img src="docs/media/challenges.png" alt="Available challenges, progress, and points earned" width="240"></td>
+  </tr>
+</table>
 
 ---
 
