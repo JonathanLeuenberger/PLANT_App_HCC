@@ -40,6 +40,7 @@ public class PlantCatalog {
     }
   }
 
+  /** Performs offline search across the bundled plant catalog matching names, scientific terms, or aliases. */
   public List<Species> localSearch(String query) {
     List<Species> found = new ArrayList<>();
     for (Species s : all)
@@ -52,6 +53,7 @@ public class PlantCatalog {
     return null;
   }
 
+  /** Executes asynchronous remote search query against external Trefle plant database. */
   public void searchTrefle(String query, int page, SearchCallback callback) {
     network.execute(
         () -> {

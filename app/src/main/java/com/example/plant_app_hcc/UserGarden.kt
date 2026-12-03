@@ -15,6 +15,7 @@ object UserGarden {
     internal fun preferences(context: Context) =
         context.applicationContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
 
+    /** Retrieves all persisted plant entities and assigns default flower models if unassigned. */
     @JvmStatic fun plants(context: Context): List<Species> = synchronized(preferences(context)) {
         val rows = JSONArray(preferences(context).getString("plants", "[]") ?: "[]")
         val plants = (0 until rows.length()).map { Species.fromJson(rows.getJSONObject(it)) }
@@ -30,9 +31,11 @@ object UserGarden {
         plants
     }
 
+    /** Finds a specific plant instance by its unique garden ID. */
     @JvmStatic fun find(context: Context, plantId: String): Species? =
         plants(context).find { it.id == plantId }
 
+    /** Adds and persists a new plant instance with a unique ID and initial starter pot styling. */
     @JvmStatic @JvmOverloads
     fun add(context: Context, source: Species, name: String? = null, location: String? = null): Species =
         synchronized(preferences(context)) {
@@ -50,6 +53,7 @@ object UserGarden {
             plant
         }
 
+    /** Deletes a plant from garden storage and removes all associated scheduled care tasks. */
     @JvmStatic fun remove(context: Context, plantId: String): Boolean =
         synchronized(preferences(context)) {
             val old = plants(context)
@@ -59,6 +63,7 @@ object UserGarden {
             true
         }
 
+    /** Updates the custom display name of a saved plant. */
     @JvmStatic fun rename(context: Context, plantId: String, newName: String): Boolean =
         synchronized(preferences(context)) {
             val trimmed = newName.trim()
@@ -70,6 +75,7 @@ object UserGarden {
             true
         }
 
+    /** Applies an unlocked pot style customization to a specific plant instance. */
     @JvmStatic fun setPot(context: Context, plantId: String, pot: PotStyle): Boolean {
         if (pot !in ChallengeStore(context).ownedPots()) return false
         return synchronized(preferences(context)) {
@@ -97,6 +103,7 @@ object UserGarden {
     fun background(context: Context): GardenBackground =
         GardenBackground.fromId(preferences(context).getString(BACKGROUND, null))
 
+    /** Updates the global garden title and active background artwork. */
     fun customize(context: Context, name: String, background: GardenBackground): Boolean {
         val trimmed = name.trim()
         if (trimmed.length > MAX_NAME_LENGTH || background !in ChallengeStore(context).ownedBackgrounds()) {
@@ -114,6 +121,7 @@ object UserGarden {
         return true
     }
 
+    /** Reorders saved garden plant entities based on drag-and-drop user ordering. */
     fun reorder(context: Context, orderedIds: List<String>) = synchronized(preferences(context)) {
         val old = plants(context)
         val byId = old.associateBy { it.id }

@@ -162,10 +162,12 @@ public final class PlantSearchFragment extends Fragment {
     return root;
   }
 
+  /** Triggers page 1 online search request. */
   private void searchOnline() {
     searchPage(1);
   }
 
+  /** Triggers paginated online search against Trefle API service and renders result cards. */
   private void searchPage(int page) {
     String text = input.getText().toString().trim();
     if (text.isEmpty()) {

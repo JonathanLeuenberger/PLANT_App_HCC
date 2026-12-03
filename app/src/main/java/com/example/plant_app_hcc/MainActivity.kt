@@ -30,6 +30,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var appBarConfiguration: AppBarConfiguration
     private lateinit var binding: ActivityMainBinding
 
+    /** Initializes edge-to-edge layout, app navigation controller, and bottom hub tab listeners. */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         ChallengeStore.syncProgress(this)
@@ -105,6 +106,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Renders selected background artwork theme across the garden view. */
     internal fun showGardenScene(background: GardenBackground) {
         binding.contentMain.gardenScene.apply {
             setImageResource(background.image)
@@ -112,6 +114,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /** Navigates to a top-level hub screen without building redundant duplicate backstacks. */
     private fun openHub(nav: NavController, destination: Int, title: String? = null) {
         val current = nav.currentBackStackEntry
         if (current?.destination?.id == destination &&
@@ -125,6 +128,7 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    /** Updates active bottom navigation tab styles, colors, and accessibility state descriptions. */
     private fun updateHubSelection(selectedId: Int) {
         val bar = binding.contentMain.bottomBarContainer
         for (i in 0 until bar.childCount) {

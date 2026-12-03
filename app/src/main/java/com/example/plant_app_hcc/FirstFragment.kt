@@ -41,6 +41,7 @@ class FirstFragment : Fragment() {
         return binding.root
     }
 
+    /** Configures plant grid layout, navigation clicks, and drag-and-drop reordering functionality. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -120,6 +121,7 @@ class FirstFragment : Fragment() {
         refreshPlantsList()
     }
 
+    /** Synchronizes grid view cards and background themes with stored garden state. */
     private fun refreshPlantsList() {
         val context = requireContext()
         plantsList.clear()
@@ -139,6 +141,7 @@ class FirstFragment : Fragment() {
         adapter.notifyDataSetChanged()
     }
 
+    /** Displays interactive dialog for modifying garden title and selecting unlocked background themes. */
     private fun customizeGarden() {
         val context = requireContext()
         val backgrounds = ChallengeStore(context).ownedBackgrounds()

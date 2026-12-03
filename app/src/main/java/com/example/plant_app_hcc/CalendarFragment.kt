@@ -46,6 +46,7 @@ class CalendarFragment : Fragment() {
         return binding.root
     }
 
+    /** Initializes month grid layout, daily care task adapters, and month navigation controls. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -95,6 +96,7 @@ class CalendarFragment : Fragment() {
         loadEventsForDate(selectedCalendar)
     }
 
+    /** Builds month grid day cells and highlights dates containing pending plant care events. */
     private fun refreshMonthGrid() {
         monthDaysList.clear()
 
@@ -128,6 +130,7 @@ class CalendarFragment : Fragment() {
         monthAdapter.notifyDataSetChanged()
     }
 
+    /** Retrieves scheduled care events for the selected calendar date and updates daily task UI. */
     private fun loadEventsForDate(calendar: Calendar) {
         eventsList.clear()
         eventsList.addAll(CareTaskManager.getTasksForDate(requireContext(), calendar))

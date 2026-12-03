@@ -125,6 +125,7 @@ public final class PlantDetailsFragment extends Fragment {
     return Ui.scroll(c, body);
   }
 
+  /** Renders plant customization tools, pot styles, flower colors, and associated care task management. */
   private void refreshGardenTools() {
     if (gardenActions == null || taskSection == null) return;
     android.content.Context c = requireContext();
@@ -210,6 +211,7 @@ public final class PlantDetailsFragment extends Fragment {
     return getString(task.isCompleted() ? R.string.garden_task_completed : R.string.garden_due_on, date);
   }
 
+  /** Displays single-choice dialog to select and apply unlocked pot styles. */
   private void choosePot() {
     android.content.Context c = requireContext();
     List<PotStyle> pots = new ChallengeStore(c).ownedPots();
@@ -227,6 +229,7 @@ public final class PlantDetailsFragment extends Fragment {
   }
 
 
+  /** Displays color picker dialog to customize plant flower palette. */
   private void chooseFlowerColor() {
     android.content.Context c = requireContext();
     List<GardenFlower> flowers = GardenFlowers.colorsFor(plant.flowerId);
@@ -248,6 +251,7 @@ public final class PlantDetailsFragment extends Fragment {
         .show();
   }
 
+  /** Displays input dialog for updating plant display name. */
   private void renamePlant() {
     android.content.Context c = requireContext();
     LinearLayout form = Ui.column(c);

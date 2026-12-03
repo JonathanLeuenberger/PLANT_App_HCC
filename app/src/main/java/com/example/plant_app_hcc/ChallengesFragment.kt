@@ -58,7 +58,7 @@ class ChallengesFragment : Fragment() {
 
     private fun render() {
         val progress = store.progress()
-        binding.challengePoints.text = getString(R.string.challenge_points, store.points())
+        binding.challengePoints.text = getString(R.string.challenge_points, store.availablePoints())
         val challenge = selected
         binding.challengeShop.visibility = if (challenge == null) View.VISIBLE else View.GONE
         binding.challengeTabs.visibility = if (challenge == null) View.VISIBLE else View.GONE

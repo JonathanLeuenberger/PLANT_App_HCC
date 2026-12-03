@@ -28,6 +28,7 @@ class ToDoFragment : Fragment() {
         return binding.root
     }
 
+    /** Sets up overdue and upcoming care task lists, completion listeners, and task creation trigger. */
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
@@ -71,6 +72,7 @@ class ToDoFragment : Fragment() {
         refreshTasks()
     }
 
+    /** Fetches latest overdue and upcoming care tasks from CareTaskManager and updates list adapters. */
     private fun refreshTasks() {
         overdueList.clear()
         overdueList.addAll(CareTaskManager.getOverdueTasks(requireContext()))

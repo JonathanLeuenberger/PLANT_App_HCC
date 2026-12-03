@@ -143,6 +143,14 @@
                 android:textSize="15sp" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/layout_type_suggestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
         <!-- New Plant Name Field -->
         <TextView
             android:layout_width="wrap_content"
@@ -166,6 +174,14 @@
             android:textColor="#1F2F27"
             android:textColorHint="#A0A59F"
             android:textSize="15sp" />
+
+        <LinearLayout
+            android:id="@+id/layout_suggestions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:visibility="gone" />
 
         <!-- Location Field -->
         <TextView
@@ -214,6 +230,7 @@
                 android:orientation="vertical">
 
                 <TextView
+                    android:id="@+id/text_care_guide_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Care information"
@@ -222,6 +239,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/text_care_guide_subtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"

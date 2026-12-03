@@ -26,6 +26,7 @@ class ChallengeStore(context: Context) {
     private val preferences = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
     private val gardenPreferences = UserGarden.preferences(appContext)
 
+    /** Computes current achievement progress for all challenges based on user activity. */
     fun progress(): Map<PlantChallenge, ChallengeProgress> = synchronized(gardenPreferences) {
         val counts = currentCounts(appContext)
         val earned = earnedChallenges()
@@ -35,22 +36,28 @@ class ChallengeStore(context: Context) {
         }
     }
 
+    /** Calculates total lifetime points earned from completed challenges. */
     fun points(): Int = earnedChallenges().sumOf { it.points }
 
+    /** Calculates available spendable points by deducting shop purchases from total earned points. */
     fun availablePoints(): Int = synchronized(preferences) { availablePoints(purchases()) }
 
+    /** Returns all unlocked or owned pot customization styles. */
     fun ownedPots(): List<PotStyle> = synchronized(preferences) {
         val purchases = purchases()
         PotStyle.entries.filter { it == PotStyle.STARTER || purchases.has(it.id) }
     }
 
+    /** Returns all unlocked or owned garden background themes. */
     fun ownedBackgrounds(): List<GardenBackground> = synchronized(preferences) {
         val purchases = purchases()
         GardenBackground.entries.filter { it.price == 0 || purchases.has(it.id) }
     }
 
+    /** Purchases a pot customization style using available achievement points. */
     fun buyPot(pot: PotStyle): Boolean = buy(pot.id, pot.price)
 
+    /** Purchases a garden background theme using available achievement points. */
     fun buyBackground(background: GardenBackground): Boolean = buy(background.id, background.price)
 
     private fun buy(id: String, price: Int): Boolean = synchronized(preferences) {

@@ -61,6 +61,7 @@ data class CareEvent(
 /** The calendar, to-do list and plant profiles all read the same saved tasks. */
 object CareTaskManager {
 
+    /** Creates and persists a single care task assigned to a target plant. */
     @JvmStatic @JvmOverloads
     fun addTask(
         context: Context,
@@ -84,6 +85,7 @@ object CareTaskManager {
         getTasksForPlant(context, plantId).find { it.id == task.id }
     }
 
+    /** Configures and persists a recurring care task rule (weekly, bi-weekly, or monthly). */
     @JvmStatic fun addRecurringTask(
         context: Context,
         plantId: String,
@@ -108,10 +110,12 @@ object CareTaskManager {
         rule
     }
 
+    /** Marks a care task as completed and updates achievement progress in ChallengeStore. */
     @JvmStatic fun completeTask(context: Context, taskId: String) {
         setCompleted(context, taskId, true)
     }
 
+    /** Updates task completion state and records task completion date for rewards. */
     @JvmStatic fun setCompleted(context: Context, taskId: String, completed: Boolean) =
         synchronized(UserGarden.preferences(context)) {
             val tasks = readSingleTasks(context)
@@ -152,6 +156,7 @@ object CareTaskManager {
                 .filter { it.plantId in plantIds }
         }
 
+    /** Retrieves all concrete and projected recurring care tasks for a specific plant. */
     @JvmStatic fun getTasksForPlant(context: Context, plantId: String): List<CareEvent> =
         all(context).filter { it.plantId == plantId }
             .sortedWith(compareBy<CareEvent> { it.isCompleted }.thenBy { it.dateInMillis })
@@ -164,6 +169,7 @@ object CareTaskManager {
             saveRecurringRules(context, readRecurringRules(context).filterNot { it.id == ruleId })
         }
 
+    /** Returns active non-completed care tasks scheduled for a given calendar date. */
     fun getTasksForDate(context: Context, calendar: Calendar): List<CareEvent> {
         val start = startOfDay(calendar.timeInMillis)
         val end = Calendar.getInstance().apply { timeInMillis = start; add(Calendar.DAY_OF_YEAR, 1) }
@@ -171,6 +177,7 @@ object CareTaskManager {
             .filter { !it.isCompleted && it.dateInMillis >= start && it.dateInMillis < end.timeInMillis }
     }
 
+    /** Fetches incomplete care tasks past their due date within a 7-day lookback window. */
     fun getOverdueTasks(context: Context, today: Calendar = Calendar.getInstance()): List<CareEvent> {
         val todayStart = startOfDay(today.timeInMillis)
         val past7DaysStart = todayStart - 7 * 24 * 60 * 60 * 1000L
@@ -178,6 +185,7 @@ object CareTaskManager {
             .filter { !it.isCompleted && it.dateInMillis >= past7DaysStart && it.dateInMillis < todayStart }
     }
 
+    /** Returns pending care tasks scheduled over the upcoming 7-day period. */
     fun getUpcomingTasks(context: Context, today: Calendar = Calendar.getInstance()): List<CareEvent> {
         val todayStart = startOfDay(today.timeInMillis)
         val future7DaysEnd = todayStart + 8 * 24 * 60 * 60 * 1000L
