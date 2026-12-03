@@ -1,6 +1,9 @@
 # PLANT_App_HCC
 
-An Android application designed to help new plant owners get started with plant care, track care schedules, manage custom virtual gardens, unlock achievements, and explore plant species data.
+An Android application designed to help new plant owners get started with plant care.
+Features a plant-management system with user-input care tasks, a calendar and to-do list for task management, and challenges with customization rewards to incentivize prolonged plant care.
+
+Developed by **Jonathan Leuenberger**, **Isaiah Vander Wagen**, and **Adam Warniment** -- *(New Mexico State University, 2026)*.
 
 ---
 
